@@ -1,0 +1,82 @@
+# Chesly MCP server
+
+Chesly's MCP server gives your agent your own messages. It reads, searches and answers the chats you've connected in the Chesly app: WhatsApp, iMessage, Instagram, Messenger, Telegram, Signal, LINE, Discord, Slack, LinkedIn, X, Reddit, Google Messages, Google Chat, Grok Bot, OpenAI Dots, Muse and email.
+
+Chesly hosts it and it's always on, so there's nothing to install or keep running on your computer, and it works from cloud agents as well as your own machine.
+
+| | |
+|---|---|
+| Server URL | `https://mcp.chesly.app/mcp` |
+| Transport | Streamable HTTP |
+| Sign-in | Your Chesly account (OAuth), or an API key as a bearer token |
+| MCP Registry name | `app.chesly/chesly` |
+
+This repository holds this guide only. Chesly hosts the server, and its source code isn't published.
+
+## What your agent can do
+
+| Tool | What it does |
+|---|---|
+| `list_accounts` | Your connected accounts and their status |
+| `list_chats` | Your chats, filtered by unread, a name or a network |
+| `catch_up` | Unread chats with their latest messages, on every network or one |
+| `read_chat` | The messages in a chat |
+| `search_messages` | Search every chat, one chat or one network |
+| `get_message` | One message, with its delivery status |
+| `send_message` | Send a message in a chat you already have |
+| `mark_read` | Mark a chat as read |
+| `find_contact` | Find the people of your direct chats by name |
+| `transcribe_voice_note` | Turn a voice note into text |
+
+What it doesn't do:
+
+- **Start new conversations.** Sends go to chats you already have.
+- **Answer message requests.** Your agent can read them, but a reply would accept the request, so the server won't send one.
+- **Connect accounts.** You do that once, in the Chesly app on iPhone, Android or Mac.
+
+## Set it up
+
+1. Get the [Chesly app](https://chesly.app/download) and connect at least one account.
+2. Start an API plan at [web.chesly.app/api](https://web.chesly.app/api): Personal ($49 a month) or Pro ($199 a month). Either starts with a 7-day trial.
+3. Add the server to your MCP client with the URL above.
+
+There are two ways to sign in:
+
+- **Sign in with Chesly.** Clients that support MCP's OAuth sign in with your Chesly account, with nothing to paste. The sign-in page shows who is asking and for what, and offers a plan if you don't have one.
+- **A key.** Anything else sends an API key as a bearer token: `Authorization: Bearer ck_live_…`. Make one at [web.chesly.app/api/keys](https://web.chesly.app/api/keys). A read-only key sees 7 of the tools: no `send_message`, `mark_read` or `transcribe_voice_note`.
+
+### VS Code with GitHub Copilot
+
+Run **MCP: Add Server** from the Command Palette, choose **HTTP**, enter `https://mcp.chesly.app/mcp`, and sign in with Chesly when VS Code asks.
+
+### Other clients
+
+Steps for Claude, ChatGPT, Claude Code, Codex, Cursor, n8n, the OpenAI API and more are on the [agent setup page](https://agents.chesly.app/agents).
+
+## Use it
+
+Ask your agent in plain words:
+
+- "What did I miss today?"
+- "Find the address Sofia sent me"
+- "Tell Mom I landed and I'll call her tonight"
+
+## Try it without an account
+
+The demo inbox at `https://agents.chesly.app/demo/mcp` serves the same tools over made-up people and messages. It needs no sign-in, and nothing you send is kept.
+
+## You stay in control
+
+- Apps you've signed in to are listed under Connected apps on the [Keys page](https://web.chesly.app/api/keys), where Disconnect signs them out right away.
+- What people wrote stays inside each message's `text`, so your agent can tell a message apart from the tool's own words.
+
+## Links
+
+- [Docs](https://agents.chesly.app/docs)
+- [Pricing](https://agents.chesly.app/pricing)
+- [Privacy](https://chesly.app/privacy) and [terms](https://chesly.app/terms)
+- Support: info@chesly.app
+
+---
+
+Chesly is an independent product of Chesly, Inc. It is not affiliated with, endorsed by, or sponsored by any messaging service it works with. Product names are trademarks of their respective owners and are used only to describe compatibility. iMessage is a trademark of Apple Inc., registered in the U.S. and other countries and regions.
