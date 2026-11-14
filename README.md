@@ -24,6 +24,8 @@ This repository holds this guide only. Chesly hosts the server, and its source c
 | `search_messages` | Search every chat, one chat or one network |
 | `get_message` | One message, with its delivery status |
 | `send_message` | Send a message in a chat you already have |
+| `edit_message` | Change the text of a message you sent from Chesly, for everyone in the chat |
+| `delete_message` | Delete a message you sent from Chesly, for everyone in the chat |
 | `mark_read` | Mark a chat as read |
 | `find_contact` | Find the people of your direct chats by name |
 | `transcribe_voice_note` | Turn a voice note into text |
@@ -43,7 +45,7 @@ What it doesn't do:
 There are two ways to sign in:
 
 - **Sign in with Chesly.** Clients that support MCP's OAuth sign in with your Chesly account, with nothing to paste. The sign-in page shows who is asking and for what, and offers a plan if you don't have one.
-- **A key.** Anything else sends an API key as a bearer token: `Authorization: Bearer ck_live_…`. Make one at [web.chesly.app/api/keys](https://web.chesly.app/api/keys). A read-only key sees 7 of the tools: no `send_message`, `mark_read` or `transcribe_voice_note`.
+- **A key.** Anything else sends an API key as a bearer token: `Authorization: Bearer ck_live_…`. Make one at [web.chesly.app/api/keys](https://web.chesly.app/api/keys). A read-only key sees 7 of the tools: no `send_message`, `edit_message`, `delete_message`, `mark_read` or `transcribe_voice_note`.
 
 ### VS Code with GitHub Copilot
 
@@ -63,7 +65,7 @@ Ask your agent in plain words:
 
 ## Try it without an account
 
-The demo inbox at `https://agents.chesly.app/demo/mcp` serves the same tools over made-up people and messages. It needs no sign-in, and nothing you send is kept.
+The demo inbox at `https://agents.chesly.app/demo/mcp` serves the same tools over made-up people and messages. It needs no sign-in, and nothing you send, edit or delete is kept.
 
 ## You stay in control
 
