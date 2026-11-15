@@ -25,7 +25,7 @@ This repository holds this guide only. Chesly hosts the server, and its source c
 | `get_message` | One message, with its delivery status |
 | `send_message` | Send a message in a chat you already have |
 | `edit_message` | Change the text of a message you sent from Chesly, for everyone in the chat |
-| `delete_message` | Delete a message you sent from Chesly, for everyone in the chat |
+| `delete_message` | Delete a message you sent, from Chesly or the network's own app, for everyone in the chat |
 | `mark_read` | Mark a chat as read |
 | `find_contact` | Find the people of your direct chats by name |
 | `transcribe_voice_note` | Turn a voice note into text |
