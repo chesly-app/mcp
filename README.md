@@ -1,6 +1,6 @@
 # Chesly MCP server
 
-Chesly's MCP server gives your agent your own messages. It reads, searches and answers the chats you've connected in the Chesly app: WhatsApp, iMessage, Instagram, Messenger, Telegram, Signal, LINE, Discord, Slack, LinkedIn, X, Reddit, Google Messages, Google Chat, Grok Bot, OpenAI Dots, Muse and email.
+Chesly's MCP server gives your agent your own messages. It reads, searches and answers the chats you've connected in the Chesly app, photos and files included, on WhatsApp, iMessage, Instagram, Messenger, Telegram, Signal, LINE, Discord, Slack, LinkedIn, X, Reddit, Google Messages, Google Chat, Grok Bot, OpenAI Dots, Muse and email.
 
 Chesly hosts it and it's always on, so there's nothing to install or keep running on your computer, and it works from cloud agents as well as your own machine.
 
@@ -23,12 +23,16 @@ This repository holds this guide only. Chesly hosts the server, and its source c
 | `read_chat` | The messages in a chat |
 | `search_messages` | Search every chat, one chat or one network |
 | `get_message` | One message, with its delivery status |
-| `send_message` | Send a message in a chat you already have |
+| `get_media` | A file from a message or an email: a photo to look at, a text file or PDF as its text, and a download link |
+| `send_message` | Send a message in a chat you already have, with one file if you like |
+| `create_upload` | A one-time link to upload a file from your agent's computer, to send it |
 | `edit_message` | Change the text of a message you sent from Chesly, for everyone in the chat |
 | `delete_message` | Delete a message you sent, from Chesly or the network's own app, for everyone in the chat |
 | `mark_read` | Mark a chat as read |
 | `find_contact` | Find the people of your direct chats by name |
 | `transcribe_voice_note` | Turn a voice note into text |
+
+Files go both ways: your agent can look at a photo someone sent or read their PDF, and send one file with a message, forwarded from your chats, fetched from a public link, or uploaded from its own computer through `create_upload` (for agents that run shell commands). Replies to email take a file too, of up to 25 MB.
 
 What it doesn't do:
 
@@ -39,13 +43,13 @@ What it doesn't do:
 ## Set it up
 
 1. Get the [Chesly app](https://chesly.app/download) and connect at least one account.
-2. Start an API plan at [web.chesly.app/api](https://web.chesly.app/api): Personal ($49 a month) or Pro ($199 a month). Either starts with a 7-day trial.
+2. Start an API plan at [web.chesly.app/api](https://web.chesly.app/api): Starter ($20 a month), Personal ($49 a month) or Pro ($199 a month). Each starts with a 7-day trial.
 3. Add the server to your MCP client with the URL above.
 
 There are two ways to sign in:
 
 - **Sign in with Chesly.** Clients that support MCP's OAuth sign in with your Chesly account, with nothing to paste. The sign-in page shows who is asking and for what, and offers a plan if you don't have one.
-- **A key.** Anything else sends an API key as a bearer token: `Authorization: Bearer ck_live_…`. Make one at [web.chesly.app/api/keys](https://web.chesly.app/api/keys). A read-only key sees 7 of the tools: no `send_message`, `edit_message`, `delete_message`, `mark_read` or `transcribe_voice_note`.
+- **A key.** Anything else sends an API key as a bearer token: `Authorization: Bearer ck_live_…`. Make one at [web.chesly.app/api/keys](https://web.chesly.app/api/keys). A read-only key sees 8 of the tools: no `send_message`, `create_upload`, `edit_message`, `delete_message`, `mark_read` or `transcribe_voice_note`.
 
 ### VS Code with GitHub Copilot
 
@@ -62,15 +66,17 @@ Ask your agent in plain words:
 - "What did I miss today?"
 - "Find the address Sofia sent me"
 - "Tell Mom I landed and I'll call her tonight"
+- "What's in the photo Dad sent?"
 
 ## Try it without an account
 
-The demo inbox at `https://agents.chesly.app/demo/mcp` serves the same tools over made-up people and messages. It needs no sign-in, and nothing you send, edit or delete is kept.
+The demo inbox at `https://agents.chesly.app/demo/mcp` serves the same tools over made-up people and messages. It needs no sign-in, nothing you send, edit or delete is kept, and no file is fetched or uploaded.
 
 ## You stay in control
 
 - Apps you've signed in to are listed under Connected apps on the [Keys page](https://web.chesly.app/api/keys), where Disconnect signs them out right away.
 - What people wrote stays inside each message's `text`, so your agent can tell a message apart from the tool's own words.
+- The download links `get_media` gives and the upload links `create_upload` gives work without a key, for 15 minutes at most, even after you disconnect the app that made them. Your agent should keep them out of chats.
 
 ## Links
 
