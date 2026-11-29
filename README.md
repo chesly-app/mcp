@@ -43,7 +43,7 @@ What it doesn't do:
 ## Set it up
 
 1. Get the [Chesly app](https://chesly.app/download) and connect at least one account.
-2. Start an API plan at [web.chesly.app/api](https://web.chesly.app/api): Starter ($20 a month), Personal ($49 a month) or Pro ($99 a month). Each starts with a 7-day trial.
+2. Start an API plan at [web.chesly.app/api](https://web.chesly.app/api): Read ($10 a month, read only), Starter ($20 a month), Personal ($49 a month) or Pro ($99 a month), or yearly at 10× the monthly price. Each starts with a 7-day trial.
 3. Add the server to your MCP client with the URL above.
 
 There are two ways to sign in:
