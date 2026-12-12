@@ -1,6 +1,6 @@
 # Chesly MCP server
 
-Chesly's MCP server gives your agent your own messages. It reads, searches and answers the chats you've connected in the Chesly app, photos and files included, on WhatsApp, iMessage, Instagram, Messenger, Telegram, Signal, LINE, Discord, Slack, LinkedIn, X, Reddit, Google Messages, Google Chat, Grok Bot, OpenAI Dots, Muse and email.
+Chesly's MCP server gives your agent your own messages. It reads, searches and answers the chats you've connected in the Chesly app, photos and files included, on WhatsApp, iMessage, Instagram, Messenger, Telegram, Signal, LINE, WeChat, Discord, Slack, LinkedIn, X, Reddit, TikTok, Snapchat, Google Messages, Google Chat, Grok Bot, OpenAI Dots, Muse and email.
 
 Chesly hosts it and it's always on, so there's nothing to install or keep running on your computer, and it works from cloud agents as well as your own machine.
 
@@ -43,13 +43,15 @@ What it doesn't do:
 ## Set it up
 
 1. Get the [Chesly app](https://chesly.app/download) and connect at least one account.
-2. Start an API plan at [web.chesly.app/api](https://web.chesly.app/api): Read ($10 a month, read only), Starter ($20 a month), Personal ($49 a month) or Pro ($99 a month), or yearly at 10× the monthly price. Each starts with a 7-day trial.
+2. Compare monthly and yearly API plans on the [pricing page](https://agents.chesly.app/pricing), then choose one in [API billing](https://web.chesly.app/api/billing). Each account gets one 7-day trial and a card is required.
 3. Add the server to your MCP client with the URL above.
+
+Read gives your agent read-only access. Starter adds sending, editing and deleting messages where the network supports them. Voice note transcription is available on Personal and Pro.
 
 There are two ways to sign in:
 
 - **Sign in with Chesly.** Clients that support MCP's OAuth sign in with your Chesly account, with nothing to paste. The sign-in page shows who is asking and for what, and offers a plan if you don't have one.
-- **A key.** Anything else sends an API key as a bearer token: `Authorization: Bearer ck_live_…`. Make one at [web.chesly.app/api/keys](https://web.chesly.app/api/keys). A read-only key sees 8 of the tools: no `send_message`, `create_upload`, `edit_message`, `delete_message`, `mark_read` or `transcribe_voice_note`.
+- **A key.** Send an API key as a bearer token in the `Authorization: Bearer ck_live_…` header. Make a key on the [Keys page](https://web.chesly.app/api/keys). The Read plan and read-only keys have access to 8 tools for accounts, chats, messages, files and contacts.
 
 ### VS Code with GitHub Copilot
 
