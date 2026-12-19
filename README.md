@@ -43,14 +43,14 @@ What it doesn't do:
 ## Set it up
 
 1. Get the [Chesly app](https://chesly.app/download) and connect at least one account.
-2. Compare monthly and yearly API plans on the [pricing page](https://agents.chesly.app/pricing), then choose one in [API billing](https://web.chesly.app/api/billing). Each account gets one 7-day trial and a card is required.
+2. Start on the free plan: 100 requests and 10 replies a month on your own chats, with no card. For more, compare monthly and yearly API plans on the [pricing page](https://agents.chesly.app/pricing), then choose one in [API billing](https://web.chesly.app/api/billing).
 3. Add the server to your MCP client with the URL above.
 
 Read gives your agent read-only access. Starter adds sending, editing and deleting messages where the network supports them. Voice note transcription is available on Personal and Pro.
 
 There are two ways to sign in:
 
-- **Sign in with Chesly.** Clients that support MCP's OAuth sign in with your Chesly account, with nothing to paste. The sign-in page shows who is asking and for what, and offers a plan if you don't have one.
+- **Sign in with Chesly.** Clients that support MCP's OAuth sign in with your Chesly account, with nothing to paste. The sign-in page shows who is asking and for what, and offers a plan once the free plan's month is used up.
 - **A key.** Send an API key as a bearer token in the `Authorization: Bearer ck_live_…` header. Make a key on the [Keys page](https://web.chesly.app/api/keys). The Read plan and read-only keys have access to 8 tools for accounts, chats, messages, files and contacts.
 
 ### VS Code with GitHub Copilot
