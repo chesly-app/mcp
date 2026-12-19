@@ -43,7 +43,7 @@ What it doesn't do:
 ## Set it up
 
 1. Get the [Chesly app](https://chesly.app/download) and connect at least one account.
-2. Start on the free plan: 100 requests and 10 replies a month on your own chats, with no card. For more, compare monthly and yearly API plans on the [pricing page](https://agents.chesly.app/pricing), then choose one in [API billing](https://web.chesly.app/api/billing). Each account gets one 7-day trial and a card is required.
+2. Start on the free plan: 100 requests and 10 replies a month on your own chats, with no card. For more, compare monthly and yearly API plans on the [pricing page](https://agents.chesly.app/pricing), then choose one in [API billing](https://web.chesly.app/api/billing).
 3. Add the server to your MCP client with the URL above.
 
 Read gives your agent read-only access. Starter adds sending, editing and deleting messages where the network supports them. Voice note transcription is available on Personal and Pro.
