@@ -43,7 +43,7 @@ What it doesn't do:
 ## Set it up
 
 1. Get the [Chesly app](https://chesly.app/download) and connect at least one account.
-2. Start on the free plan: 100 requests and 10 replies a month on your own chats, with no card. For more, compare monthly and yearly API plans on the [pricing page](https://agents.chesly.app/pricing), then choose one in [API billing](https://web.chesly.app/api/billing).
+2. Start on the free plan: 100 requests and 10 replies a month on your own chats, with no card. For more, compare monthly and yearly API plans on the [pricing page](https://agents.chesly.app/pricing), then choose one on the [Plan page](https://dashboard.chesly.app/plan).
 3. Add the server to your MCP client with the URL above.
 
 Read gives your agent read-only access. Starter adds sending, editing and deleting messages where the network supports them. Voice note transcription is available on Personal and Pro.
@@ -51,7 +51,7 @@ Read gives your agent read-only access. Starter adds sending, editing and deleti
 There are two ways to sign in:
 
 - **Sign in with Chesly.** Clients that support MCP's OAuth sign in with your Chesly account, with nothing to paste. The sign-in page shows who is asking and for what, and offers a plan once the free plan's month is used up.
-- **A key.** Send an API key as a bearer token in the `Authorization: Bearer ck_live_…` header. Make a key on the [Keys page](https://web.chesly.app/api/keys). The Read plan and read-only keys have access to 8 tools for accounts, chats, messages, files and contacts.
+- **A key.** Send an API key as a bearer token in the `Authorization: Bearer ck_live_…` header. Make a key under [Agents and keys](https://dashboard.chesly.app/keys). The Read plan and read-only keys have access to 8 tools for accounts, chats, messages, files and contacts.
 
 ### VS Code with GitHub Copilot
 
@@ -76,7 +76,7 @@ The demo inbox at `https://agents.chesly.app/demo/mcp` serves the same tools ove
 
 ## You stay in control
 
-- Apps you've signed in to are listed under Connected apps on the [Keys page](https://web.chesly.app/api/keys), where Disconnect signs them out right away.
+- Apps you've signed in to are listed with your keys under [Agents and keys](https://dashboard.chesly.app/keys), where Disconnect signs them out right away.
 - What people wrote stays inside each message's `text`, so your agent can tell a message apart from the tool's own words.
 - The download links `get_media` gives and the upload links `create_upload` gives work without a key, for 15 minutes at most, even after you disconnect the app that made them. Your agent should keep them out of chats.
 
